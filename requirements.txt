@@ -1,23 +1,13 @@
+# Libraries used by the notebooks in notebooks/
+# Install with: pip install -r requirements.txt
+numpy
+opencv-python<5  # OpenCV 5 no longer provides cv2.HOGDescriptor, which the HOG notebooks use
+scikit-image
+scikit-learn
+matplotlib
+pandas
+tqdm
+notebook
 
-Project 2 :
-
-cv-python==4.5.2.52
-numpy==1.20.3
-tqdm==4.60.0
-scikit-image==0.18.1
-scikit-learn==0.24.2
-matplotlib==3.4.2
-pandas ==1.1.5
-
-Project 3 :
-
-scikit-image==0.18.1
-matplotlib==3.4.2
-scikit-learn==0.24.2
-tqdm==4.60.0
-torch==1.8.1
-numpy==1.20.3
-cv-python==4.5.2.52
-pandas ==1.1.5
-
-
+# Only needed for notebooks/03_cnn.ipynb
+torch
