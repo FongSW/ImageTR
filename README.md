@@ -5,23 +5,7 @@ A group coursework project that classifies images of six Thai characters with si
 - **Handcrafted features** (Project 2): HOG and Radon transform features classified with K-Nearest Neighbors
 - **Learned features** (Project 3): a Convolutional Neural Network in PyTorch
 
-## Course
-
-- **Course:** 06026163 Image Transformation and Recognition
-- **Institution:** School of Information Technology, King Mongkut's Institute of Technology Ladkrabang (KMITL)
-- **Instructor:** Asst. Prof. Dr. Taravichet Titijaroonroj
-- **Term:** started January 2021 (B.E. 2564)
-
-## Team
-
-Group name: **Khon Phan Suea Chai Kere** (คนพันธุ์เสือใจเกเร)
-
-| Name | Student ID |
-| --- | --- |
-| Punlawat Leecharoen | 62070256 |
-| Weeravat Buachoom | 62070271 |
-| Smith Cheablam | 62070276 |
-| Siripakorn Warawunsunthara | 62070280 |
+On a dataset of 120 images, HOG + Radon + KNN reaches 95.0% accuracy in 5-fold cross-validation, HOG alone reaches 88.3%, and the CNN averages 94.2% validation accuracy over ten random seeds.
 
 ## Dataset
 
@@ -66,15 +50,53 @@ Predictions for the six sample images in `data/test` (characters in a font the m
 | HOG + KNN | 2 of 6 | ข, ใ, ไ, ฃ |
 | CNN | 4 of 6 | ข, ใ |
 
-Notes:
+What the results show:
 
 - Adding the Radon transform makes KNN clearly more accurate than HOG alone.
 - The dataset is small. The CNN validation split has only 12 images, so one image is worth 8.3%, and the result depends on the random seed: seeds 0 to 9 give 75% to 100% accuracy (94.2% on average). The 100% in the table is the result of the seed set in the notebook (42).
 - On the unseen font, most errors are between characters with similar shapes: ใ and ไ (all three methods), and ข and ฃ (the CNN and HOG alone).
 
+## How to run
+
+### Google Colab
+
+Open a notebook directly from GitHub. The data paths cell near the top clones this repository when it cannot find the `data` folder.
+
+- [01_hog_radon_knn.ipynb](https://colab.research.google.com/github/FongSW/ImageTR/blob/main/notebooks/01_hog_radon_knn.ipynb)
+- [02_hog_knn.ipynb](https://colab.research.google.com/github/FongSW/ImageTR/blob/main/notebooks/02_hog_knn.ipynb)
+- [03_cnn.ipynb](https://colab.research.google.com/github/FongSW/ImageTR/blob/main/notebooks/03_cnn.ipynb)
+
+### Locally
+
+Tested with Python 3.13 and 3.14.
+
+```bash
+git clone https://github.com/FongSW/ImageTR.git
+cd ImageTR
+pip install -r requirements.txt
+jupyter notebook
+```
+
+Then open a notebook in `notebooks/` and run all cells in order.
+
+- `01_hog_radon_knn.ipynb` and `02_hog_knn.ipynb` have three parts: training (extract features from the training images), testing (classify the test image and print `Answer is [class]`), and accuracy (measure accuracy and try different values of k).
+- `03_cnn.ipynb` has eight parts: Import Library, Data Loader, Training & Validating Set Generation, Model, Defining Learning Algorithm, Training Model, Testing, and Executing Model with Testing Image.
+
+### Using your own images
+
+Every notebook has a data paths cell near the top. Change it in that one place:
+
+```python
+DATA_DIR = ROOT + '/data/train'              # training images
+TEST_IMAGE = ROOT + '/data/test/class3.png'  # image to classify
+```
+
+- The training folder must be laid out as `<DATA_DIR>/<class 1-6>/<01-20>.bmp`.
+- A test image should show a dark character on a white background, cropped tightly around the character.
+
 ## Repository structure
 
-```
+```text
 ├── notebooks/
 │   ├── 01_hog_radon_knn.ipynb   Project 2: HOG + Radon + KNN
 │   ├── 02_hog_knn.ipynb         Variant of Project 2 with HOG only
@@ -160,41 +182,21 @@ Trained with the same settings as the notebook over seeds 0 to 9:
 
 The accuracy difference is one validation image in one of the ten runs, which is too small to call an improvement. The clear gain is that the corrected network reaches the same accuracy with about one eighth of the parameters.
 
-## How to run
+## Course and team
 
-### Google Colab
+- **Course:** 06026163 Image Transformation and Recognition
+- **Institution:** School of Information Technology, King Mongkut's Institute of Technology Ladkrabang (KMITL)
+- **Instructor:** Asst. Prof. Dr. Taravichet Titijaroonroj
+- **Term:** academic year 2020 (classes started January 2021)
 
-Open a notebook directly from GitHub. The data paths cell near the top clones this repository when it cannot find the `data` folder.
+Group name: **Khon Phan Suea Chai Kere** (คนพันธุ์เสือใจเกเร)
 
-- [01_hog_radon_knn.ipynb](https://colab.research.google.com/github/FongSW/ImageTR/blob/main/notebooks/01_hog_radon_knn.ipynb)
-- [02_hog_knn.ipynb](https://colab.research.google.com/github/FongSW/ImageTR/blob/main/notebooks/02_hog_knn.ipynb)
-- [03_cnn.ipynb](https://colab.research.google.com/github/FongSW/ImageTR/blob/main/notebooks/03_cnn.ipynb)
-
-### Locally
-
-```
-git clone https://github.com/FongSW/ImageTR.git
-cd ImageTR
-pip install -r requirements.txt
-jupyter notebook
-```
-
-Then open a notebook in `notebooks/` and run all cells in order.
-
-- `01_hog_radon_knn.ipynb` and `02_hog_knn.ipynb` have three parts: training (extract features from the training images), testing (classify the test image and print `Answer is [class]`), and accuracy (measure accuracy and try different values of k).
-- `03_cnn.ipynb` has eight parts: Import Library, Data Loader, Training & Validating Set Generation, Model, Defining Learning Algorithm, Training Model, Testing, and Executing Model with Testing Image.
-
-### Using your own images
-
-Every notebook has a data paths cell near the top. Change it in that one place:
-
-```python
-DATA_DIR = ROOT + '/data/train'              # training images
-TEST_IMAGE = ROOT + '/data/test/class3.png'  # image to classify
-```
-
-- The training folder must be laid out as `<DATA_DIR>/<class 1-6>/<01-20>.bmp`.
-- A test image should show a dark character on a white background, cropped tightly around the character.
+| Name | Student ID |
+| --- | --- |
+| Punlawat Leecharoen | 62070256 |
+| Weeravat Buachoom | 62070271 |
+| Smith Cheablam | 62070276 |
+| Siripakorn Warawunsunthara | 62070280 |
 
 ## License
 
