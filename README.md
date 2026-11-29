@@ -5,11 +5,11 @@ A group coursework project that classifies images of six Thai characters with si
 - **Handcrafted features** (Project 2): HOG and Radon transform features classified with K-Nearest Neighbors
 - **Learned features** (Project 3): a Convolutional Neural Network in PyTorch
 
-On a dataset of 120 images, HOG + Radon + KNN reaches 95.0% accuracy in 5-fold cross-validation, HOG alone reaches 88.3%, and the CNN averages 94.2% validation accuracy over ten random seeds.
+On a dataset of 120 images, HOG + Radon + KNN reaches 95.0% accuracy in 5-fold cross-validation, HOG alone reaches 88.3%, and the CNN averages 94.2% validation accuracy over ten random seeds. A later review found that the Radon features alone account for the first result, among other mistakes recorded under [Lessons learned](#lessons-learned).
 
 ## Dataset
 
-`data/train` holds 120 black-and-white bitmap images, 20 for each of 6 classes. The images vary in size (13 to 56 pixels wide, 18 to 90 pixels high).
+`data/train` holds 120 black-and-white bitmap images, 20 for each of 6 classes. The images were provided by the instructor as course material. They vary in size (13 to 56 pixels wide, 18 to 90 pixels high).
 
 | Class | Character | Name | Samples |
 | :---: | :---: | --- | --- |
@@ -152,7 +152,7 @@ The results in this README come from `v2.0`. The main differences from the submi
 - **Course:** 06026163 Image Transformation and Recognition
 - **Institution:** School of Information Technology, King Mongkut's Institute of Technology Ladkrabang (KMITL)
 - **Instructor:** Asst. Prof. Dr. Taravichet Titijaroonroj
-- **Term:** academic year 2020 (classes started January 2021)
+- **Term:** academic year 2020
 
 Group name: **Khon Phan Suea Chai Kere** (คนพันธุ์เสือใจเกเร)
 
