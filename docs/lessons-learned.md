@@ -6,8 +6,9 @@ Each lesson has a status:
 
 - **Fixed in v2.0:** the revised notebooks no longer have the problem.
 - **Kept, documented:** the original design is still in the notebooks, because changing it would change what the project is. The better approach is described here.
+- **Partly fixed in v2.0:** part of the problem is fixed; the document says which part is not.
 
-The submitted version is tagged `v1.0-submitted` and the revised version `v2.0`.
+The submitted version is tagged [`v1.0-coursework-2021`](https://github.com/FongSW/ImageTR/tree/v1.0-coursework-2021) and the revised version [`v2.0`](https://github.com/FongSW/ImageTR/tree/v2.0). To see everything that changed between them: [v1.0-coursework-2021...v2.0](https://github.com/FongSW/ImageTR/compare/v1.0-coursework-2021...v2.0).
 
 | # | Lesson | Status |
 | :---: | --- | --- |

@@ -142,8 +142,10 @@ Some of these are fixed in the current version and some are kept as in the origi
 
 | Tag | Contents |
 | --- | --- |
-| `v1.0-submitted` | The project as submitted in 2021 |
-| `v2.0` | The 2026 revision: runnable notebooks, corrected evaluation, English documentation and the lessons learned |
+| [`v1.0-coursework-2021`](https://github.com/FongSW/ImageTR/tree/v1.0-coursework-2021) | The project as submitted in 2021 |
+| [`v2.0`](https://github.com/FongSW/ImageTR/tree/v2.0) | The 2026 revision: runnable notebooks, corrected evaluation, English documentation and the lessons learned |
+
+To see everything that changed between them: [v1.0-coursework-2021...v2.0](https://github.com/FongSW/ImageTR/compare/v1.0-coursework-2021...v2.0).
 
 The results in this README come from `v2.0`. The main differences from the submitted version are that k is chosen with a classifier and cross-validation, the CNN learning rate is 0.01 instead of 0.07, the CNN is evaluated in evaluation mode with a fixed seed, and the data is read from this repository instead of Google Drive.
 
@@ -151,8 +153,8 @@ The results in this README come from `v2.0`. The main differences from the submi
 
 - **Course:** 06026163 Image Transformation and Recognition
 - **Institution:** School of Information Technology, King Mongkut's Institute of Technology Ladkrabang (KMITL)
-- **Instructor:** Asst. Prof. Dr. Taravichet Titijaroonroj
-- **Term:** academic year 2020
+- **Instructor:** Asst. Prof. Taravichet Titijaroonroj, Ph.D.
+- **Term:** second semester of academic year 2020 (April–May 2021)
 
 Group name: **Khon Phan Suea Chai Kere** (คนพันธุ์เสือใจเกเร)
 
