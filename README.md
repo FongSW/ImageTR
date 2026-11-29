@@ -52,7 +52,8 @@ Predictions for the six sample images in `data/test` (characters in a font the m
 
 What the results show:
 
-- Adding the Radon transform makes KNN clearly more accurate than HOG alone.
+- The Radon features carry the handcrafted result. In the combined notebook the Radon values are so much larger than the HOG values that HOG has no effect on the prediction: Radon alone gives exactly the same answers. See [lessons learned](docs/lessons-learned.md).
+- HOG alone is weaker mainly because its window covers only a quarter of the image, not because HOG is a poor feature.
 - The dataset is small. The CNN validation split has only 12 images, so one image is worth 8.3%, and the result depends on the random seed: seeds 0 to 9 give 75% to 100% accuracy (94.2% on average). The 100% in the table is the result of the seed set in the notebook (42).
 - On the unseen font, most errors are between characters with similar shapes: ใ and ไ (all three methods), and ข and ฃ (the CNN and HOG alone).
 
@@ -106,7 +107,9 @@ TEST_IMAGE = ROOT + '/data/test/class3.png'  # image to classify
 │   └── test/class<1-6>.png      Sample test images
 ├── models/
 │   └── thai_char_cnn.pt         CNN trained during the original project
-├── docs/images/                 Images used in this README
+├── docs/
+│   ├── lessons-learned.md       Mistakes found in the project and how to avoid them
+│   └── images/                  Images used in this README
 ├── requirements.txt
 └── LICENSE
 ```
@@ -124,63 +127,25 @@ model.eval()
 
 ## Lessons learned
 
-The CNN in `03_cnn.ipynb` has two design mistakes. They are kept as in the original coursework and recorded here with the fix.
+Reviewing the project in 2026 turned up mistakes in the features, the evaluation, the network and the way the work was organised. [docs/lessons-learned.md](docs/lessons-learned.md) records each one with what happened, why it matters and what to do instead. The main ones:
 
-### 1. No activation between the fully connected layers
+- **Unscaled features:** HOG and Radon values were joined without scaling, so KNN ignored HOG completely.
+- **HOG window:** the descriptor covered only a quarter of each image.
+- **Wrong tool for choosing k:** a regressor was used, so the reported score was R² and not accuracy.
+- **CNN design:** no activation between the fully connected layers, and 7 outputs for 6 classes.
+- **CNN training and evaluation:** a learning rate that diverges, no loss curve, evaluation in training mode, and no fixed seed.
+- **Reproducibility:** notebooks that did not run from the top, personal file paths, and a requirements file that could not be installed.
 
-The classifier applies `fc1`, `fc2` and `fc3` one after another with only dropout in between:
+Some of these are fixed in the current version and some are kept as in the original and documented. The document says which.
 
-```python
-x = self.fc1(x)
-x = self.drop_out(x)
-x = self.fc2(x)
-x = self.fc3(x)
-```
+## Versions
 
-A linear layer followed directly by another linear layer is still one linear function, so these three layers can represent nothing more than a single `Linear(9216, 7)`. The network pays for the extra layers anyway: they hold 9.72 of its 9.73 million parameters, which is why the saved model is 39 MB.
+| Tag | Contents |
+| --- | --- |
+| `v1.0-submitted` | The project as submitted in 2021 |
+| `v2.0` | The 2026 revision: runnable notebooks, corrected evaluation, English documentation and the lessons learned |
 
-Best practice: put a nonlinear activation such as ReLU after every hidden layer, and size the hidden layers to the amount of data. 108 training images do not need hidden layers of 1,000 and 500 units.
-
-### 2. Seven outputs for six classes
-
-The labels are the folder numbers 1 to 6. `CrossEntropyLoss` expects class indices that start at 0, so the output layer was given 7 units to make index 6 valid. Output 0 is never a target, the model can still predict a class 0 that does not exist, and the layer size no longer says how many classes there are.
-
-Best practice: convert the labels to 0 to N-1 when loading the data, give the output layer exactly N units, and convert back only when showing a result.
-
-### Corrected version
-
-```python
-NUM_CLASSES = 6
-
-class Net(Module):
-    def __init__(self):
-        super().__init__()
-        self.cnn_layers = Sequential(...)  # unchanged
-
-        self.classifier = Sequential(
-            Dropout(),
-            Linear(36 * 16 * 16, 128),
-            ReLU(inplace=True),            # activation after the hidden layer
-            Dropout(),
-            Linear(128, NUM_CLASSES),      # one output per class
-        )
-
-    def forward(self, x):
-        x = self.cnn_layers(x)
-        x = x.view(x.size(0), -1)
-        return self.classifier(x)
-```
-
-with the labels shifted when loading (`labels.append(class_id - 1)`) and shifted back when printing (`prediction + 1`).
-
-Trained with the same settings as the notebook over seeds 0 to 9:
-
-| Version | Parameters | Mean validation accuracy |
-| --- | :---: | :---: |
-| Original | 9,731,699 | 94.2% |
-| Corrected | 1,191,242 | 95.0% |
-
-The accuracy difference is one validation image in one of the ten runs, which is too small to call an improvement. The clear gain is that the corrected network reaches the same accuracy with about one eighth of the parameters.
+The results in this README come from `v2.0`. The main differences from the submitted version are that k is chosen with a classifier and cross-validation, the CNN learning rate is 0.01 instead of 0.07, the CNN is evaluated in evaluation mode with a fixed seed, and the data is read from this repository instead of Google Drive.
 
 ## Course and team
 
@@ -197,6 +162,15 @@ Group name: **Khon Phan Suea Chai Kere** (คนพันธุ์เสือ�
 | Weeravat Buachoom | 62070271 |
 | Smith Cheablam | 62070276 |
 | Siripakorn Warawunsunthara | 62070280 |
+
+## References
+
+- N. Dalal and B. Triggs, [Histograms of Oriented Gradients for Human Detection](https://lear.inrialpes.fr/people/triggs/pubs/Dalal-cvpr05.pdf), CVPR 2005
+- scikit-image, [Radon transform](https://scikit-image.org/docs/stable/auto_examples/transform/plot_radon_transform.html)
+- scikit-learn, [Nearest Neighbors](https://scikit-learn.org/stable/modules/neighbors.html), [Cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html) and [Preprocessing data](https://scikit-learn.org/stable/modules/preprocessing.html)
+- S. Ioffe and C. Szegedy, [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](https://arxiv.org/abs/1502.03167), 2015
+- N. Srivastava et al., [Dropout: A Simple Way to Prevent Neural Networks from Overfitting](https://jmlr.org/papers/v15/srivastava14a.html), JMLR 2014
+- PyTorch, [CrossEntropyLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html) and [Saving and Loading Models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)
 
 ## License
 
